@@ -1,0 +1,11 @@
+.dashboard{
+    background:#0f172a;
+    min-height:100vh;
+    color:white;
+}
+
+.main-content{
+    display:flex;
+    gap:20px;
+    padding:20px;
+}
