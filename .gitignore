@@ -1,0 +1,83 @@
+# Python
+
+**pycache**/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Virtual Environment
+
+venv/
+.env
+.env.*
+
+# Jupyter
+
+.ipynb_checkpoints/
+
+# Test & Coverage
+
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+
+*.log
+
+# VS Code
+
+.vscode/
+
+# Build Files
+
+build/
+dist/
+*.egg-info/
+
+# Data Files
+
+data/
+outputs/
+
+# Database
+
+*.db
+*.sqlite3
+
+# Node.js
+
+node_modules/
+npm-debug.log*
+
+# React / Frontend
+
+frontend/node_modules/
+frontend/build/
+frontend/dist/
+
+enviq-dashboard/node_modules/
+enviq-dashboard/build/
+enviq-dashboard/dist/
+
+# OS Files
+
+.DS_Store
+Thumbs.db
+
+# Secrets
+
+credentials.json
+service-account.json
+*.key
+*.pem
+
+# Google Earth Engine Credentials
+
+gee_credentials.json
+
+# Temporary Files
+
+*.tmp
+*.bak
