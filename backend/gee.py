@@ -1,12 +1,25 @@
+import os
+import json
+import base64
 import ee
 from google.oauth2 import service_account
 
+
 def connect():
 
-    SERVICE_ACCOUNT_FILE = "hackathon-500108-17065f695eaa.json"
+    encoded_credentials = os.environ.get("GEE_SERVICE_ACCOUNT_BASE64")
 
-    credentials = service_account.Credentials.from_service_account_file(
-        SERVICE_ACCOUNT_FILE,
+    if not encoded_credentials:
+        raise RuntimeError(
+            "GEE_SERVICE_ACCOUNT_BASE64 environment variable is not set"
+        )
+
+    credentials_info = json.loads(
+        base64.b64decode(encoded_credentials).decode("utf-8")
+    )
+
+    credentials = service_account.Credentials.from_service_account_info(
+        credentials_info,
         scopes=["https://www.googleapis.com/auth/earthengine"]
     )
 
