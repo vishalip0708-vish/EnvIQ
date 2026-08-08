@@ -3,7 +3,7 @@ from google.oauth2 import service_account
 
 def connect():
 
-    SERVICE_ACCOUNT_FILE = "hackathon-500108.json"
+    SERVICE_ACCOUNT_FILE = "hackathon-500108-17065f695eaa.json"
 
     credentials = service_account.Credentials.from_service_account_file(
         SERVICE_ACCOUNT_FILE,
@@ -16,4 +16,3 @@ def connect():
     )
 
     print("✅ Google Earth Engine Connected")
-    

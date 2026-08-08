@@ -1,0 +1,90 @@
+.rootcause-section{
+    min-height:100vh;
+    width:100%;
+    background:#0f172a;
+    color:white;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:60px;
+    box-sizing:border-box;
+}
+
+.rootcause-container{
+    width:100%;
+    max-width:1400px;
+}
+
+.rootcause-container h1{
+    font-size:42px;
+    margin-bottom:10px;
+    font-weight:700;
+}
+
+.subtitle{
+    color:#cbd5e1;
+    font-size:18px;
+    margin-bottom:50px;
+}
+
+.rootcause-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:30px;
+    margin-bottom:30px;
+}
+
+.card{
+    background:#1e293b;
+    border-radius:18px;
+    padding:30px;
+    transition:.3s;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card h2{
+    margin-bottom:15px;
+    color:#60a5fa;
+}
+
+.card p{
+    font-size:22px;
+    line-height:1.8;
+}
+
+.full-width{
+    margin-top:20px;
+}
+
+.full-width ul{
+    margin-top:20px;
+    padding-left:25px;
+}
+
+.full-width li{
+    margin-bottom:15px;
+    font-size:18px;
+    line-height:1.8;
+}
+
+@media(max-width:900px){
+
+.rootcause-grid{
+grid-template-columns:1fr;
+}
+
+.rootcause-section{
+padding:30px;
+}
+
+.rootcause-container h1{
+font-size:34px;
+}
+
+}

@@ -8,76 +8,188 @@ function Sidebar({
   setTop5,
   selectedLayer,
   setSelectedLayer,
+  setAnalysis,
+  setRootCause,
+  setAffectedPopulation,
+  setVulnerabilityAssessment,
+  setCoolingRecommendation,
+  setThermalEquality,
 }) {
+
   const [analysisType, setAnalysisType] = useState("Current Analysis");
   const [date, setDate] = useState("");
 
+
   const generateAnalysis = async () => {
+
     try {
+
       const response = await API.get("/analyze", {
         params: {
           district: district,
         },
       });
 
-      console.log(response.data);
 
-      setMapUrls(response.data.maps);
+      console.log("Backend Response:", response.data);
+
+
+
+      // Map URLs
+      setMapUrls(response.data.maps || {});
+
+
 
       // Top 5 Hotspots
-      setTop5(response.data.top5);
+      setTop5(response.data.top5 || []);
+
+
+
+      // Heat Metrics
+      setAnalysis({
+
+        averageLST: response.data.averageLST || 0,
+
+        maxLST: response.data.maxLST || 0,
+
+        ndvi: response.data.ndvi || 0,
+
+        uhi: response.data.uhi || 0,
+
+        heatScore: response.data.heatScore || 0,
+
+      });
+
+
+
+      // Root Cause
+      setRootCause(
+        response.data.rootCause || {}
+      );
+
+
+
+      // Population Risk
+      setAffectedPopulation(
+        response.data.affectedPopulation || {}
+      );
+
+
+
+      // ⭐ Vulnerability Assessment FIX
+      setVulnerabilityAssessment(
+        response.data.vulnerabilityAssessment || {}
+      );
+
+
+
+      // Cooling Recommendation
+      setCoolingRecommendation(
+        response.data.coolingRecommendation || {}
+      );
+
+
+
+      // Thermal Equality
+      setThermalEquality(
+        response.data.thermalEquality || {}
+      );
+
+
 
       alert("Analysis Completed Successfully!");
-    } catch (error) {
-      console.error(error);
+
+    }
+
+
+    catch(error){
+
+      console.error(
+        "Backend Error:",
+        error
+      );
 
       alert("Backend Connection Failed");
+
     }
+
   };
 
+
+
   return (
+
     <div
       style={{
-        width: "320px",
-        color: "white",
-        padding: "20px",
-        background: "#111827",
-        overflowY: "auto",
-        height: "100vh",
+        width:"320px",
+        color:"white",
+        padding:"20px",
+        background:"#111827",
+        overflowY:"auto",
+        height:"100vh",
       }}
     >
-      <h2>Analysis Controls</h2>
+
+
+      <h2>
+        Analysis Controls
+      </h2>
+
+
 
       <br />
 
-      <label>State</label>
-      <br />
+
+      <label>
+        State
+      </label>
+
 
       <select
+
         style={{
-          width: "100%",
-          padding: "10px",
-          borderRadius: "8px",
+          width:"100%",
+          padding:"10px",
+          borderRadius:"8px",
         }}
+
       >
-        <option>Tamil Nadu</option>
+
+        <option>
+          Tamil Nadu
+        </option>
+
       </select>
 
-      <br />
-      <br />
 
-      <label>District</label>
-      <br />
+
+
+      <br/>
+      <br/>
+
+
+
+      <label>
+        District
+      </label>
+
 
       <select
+
         value={district}
-        onChange={(e) => setDistrict(e.target.value)}
+
+        onChange={(e)=>
+          setDistrict(e.target.value)
+        }
+
         style={{
-          width: "100%",
-          padding: "10px",
-          borderRadius: "8px",
+          width:"100%",
+          padding:"10px",
+          borderRadius:"8px",
         }}
+
       >
+
         <option>Ariyalur</option>
         <option>Chengalpattu</option>
         <option>Chennai</option>
@@ -87,7 +199,7 @@ function Sidebar({
         <option>Dindigul</option>
         <option>Erode</option>
         <option>Kallakurichi</option>
-        <option>Kanchipuram</option>
+        <option>Kancheepuram</option>
         <option>Kanyakumari</option>
         <option>Karur</option>
         <option>Krishnagiri</option>
@@ -101,7 +213,7 @@ function Sidebar({
         <option>Ramanathapuram</option>
         <option>Ranipet</option>
         <option>Salem</option>
-        <option>Sivagangai</option>
+        <option>Sivaganga</option>
         <option>Tenkasi</option>
         <option>Thanjavur</option>
         <option>Theni</option>
@@ -116,161 +228,184 @@ function Sidebar({
         <option>Vellore</option>
         <option>Viluppuram</option>
         <option>Virudhunagar</option>
-        
+
       </select>
 
-      <br />
-      <br />
 
-      <label>Analysis Type</label>
-      <br />
+
+
+      <br/>
+      <br/>
+
+
+
+      <label>
+        Analysis Type
+      </label>
+
 
       <select
+
         value={analysisType}
-        onChange={(e) => setAnalysisType(e.target.value)}
+
+        onChange={(e)=>
+          setAnalysisType(e.target.value)
+        }
+
         style={{
-          width: "100%",
-          padding: "10px",
-          borderRadius: "8px",
+          width:"100%",
+          padding:"10px",
+          borderRadius:"8px",
         }}
+
       >
-        <option>Current Analysis</option>
-        <option>Future Analysis</option>
+
+        <option>
+          Current Analysis
+        </option>
+
+        <option>
+          Future Analysis
+        </option>
+
       </select>
 
-      <br />
-      <br />
 
-      <label>Select Date</label>
-      <br />
+
+
+      <br/>
+      <br/>
+
+
+
+
+      <label>
+        Select Date
+      </label>
+
 
       <input
+
         type="date"
+
         value={date}
-        onChange={(e) => setDate(e.target.value)}
+
+        onChange={(e)=>
+          setDate(e.target.value)
+        }
+
+
         style={{
-          width: "100%",
-          padding: "10px",
-          borderRadius: "8px",
+          width:"100%",
+          padding:"10px",
+          borderRadius:"8px",
         }}
+
       />
 
-      <br />
-      <br />
+
+
+
+      <br/>
+      <br/>
+
+
+
 
       <button
+
         onClick={generateAnalysis}
+
         style={{
-          width: "100%",
-          padding: "15px",
-          background: "#2563eb",
-          color: "white",
-          border: "none",
-          borderRadius: "10px",
-          fontSize: "16px",
-          cursor: "pointer",
+          width:"100%",
+          padding:"15px",
+          background:"#2563eb",
+          color:"white",
+          border:"none",
+          borderRadius:"10px",
+          fontSize:"16px",
+          cursor:"pointer",
         }}
+
       >
+
         Generate Heat Analysis
+
       </button>
 
-      <br />
-      <br />
 
-      <h3>Layer Selection</h3>
 
-      <button
-        onClick={() => setSelectedLayer("LST")}
-        style={{
-          width: "100%",
-          padding: "10px",
-          marginBottom: "10px",
-          background:
-            selectedLayer === "LST" ? "#2563eb" : "#374151",
-          color: "white",
-          border: "none",
-          borderRadius: "8px",
-          cursor: "pointer",
-        }}
-      >
-        LST
-      </button>
 
-      <button
-        onClick={() => setSelectedLayer("UHI")}
-        style={{
-          width: "100%",
-          padding: "10px",
-          marginBottom: "10px",
-          background:
-            selectedLayer === "UHI" ? "#2563eb" : "#374151",
-          color: "white",
-          border: "none",
-          borderRadius: "8px",
-          cursor: "pointer",
-        }}
-      >
-        UHI
-      </button>
+      <br/>
+      <br/>
 
-      <button
-        onClick={() => setSelectedLayer("Heat Stress")}
-        style={{
-          width: "100%",
-          padding: "10px",
-          marginBottom: "10px",
-          background:
-            selectedLayer === "Heat Stress"
+
+
+      <h3>
+        Layer Selection
+      </h3>
+
+
+
+      {
+        [
+          "LST",
+          "UHI",
+          "Heat Stress",
+          "Hotspots",
+          "Priority"
+        ].map((layer)=>(
+
+
+          <button
+
+            key={layer}
+
+            onClick={()=>
+              setSelectedLayer(layer)
+            }
+
+
+            style={{
+
+              width:"100%",
+
+              padding:"10px",
+
+              marginBottom:"10px",
+
+              background:
+              selectedLayer===layer
               ? "#2563eb"
               : "#374151",
-          color: "white",
-          border: "none",
-          borderRadius: "8px",
-          cursor: "pointer",
-        }}
-      >
-        Heat Stress
-      </button>
 
-      <button
-        onClick={() => setSelectedLayer("Hotspots")}
-        style={{
-          width: "100%",
-          padding: "10px",
-          marginBottom: "10px",
-          background:
-            selectedLayer === "Hotspots"
-              ? "#2563eb"
-              : "#374151",
-          color: "white",
-          border: "none",
-          borderRadius: "8px",
-          cursor: "pointer",
-        }}
-      >
-        Hotspots
-      </button>
+              color:"white",
 
-      <button
-        onClick={() => setSelectedLayer("Priority")}
-        style={{
-          width: "100%",
-          padding: "10px",
-          marginBottom: "10px",
-          background:
-            selectedLayer === "Priority"
-              ? "#2563eb"
-              : "#374151",
-          color: "white",
-          border: "none",
-          borderRadius: "8px",
-          cursor: "pointer",
-        }}
-      >
-        Priority
-      </button>
+              border:"none",
+
+              borderRadius:"8px",
+
+              cursor:"pointer",
+
+            }}
+
+          >
+
+            {layer}
+
+          </button>
+
+
+        ))
+      }
+
+
+
     </div>
+
   );
+
 }
+
 
 export default Sidebar;

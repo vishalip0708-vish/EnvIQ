@@ -71,10 +71,6 @@ function MapView({
       activeLayer = mapUrls?.Hotspots;
       break;
 
-    case "Priority":
-      activeLayer = mapUrls?.Priority;
-      break;
-
     default:
       activeLayer = mapUrls?.LST;
   }

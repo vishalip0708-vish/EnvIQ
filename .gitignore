@@ -81,3 +81,9 @@ gee_credentials.json
 
 *.tmp
 *.bak
+
+backend/hackathon-500108-17065f695eaa.json
+
+backend/__pycache__/
+backend/__pycache__/
+backend/_pycache_/

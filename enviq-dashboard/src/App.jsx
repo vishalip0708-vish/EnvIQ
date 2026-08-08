@@ -5,227 +5,541 @@ import Sidebar from "./components/Sidebar";
 import MapView from "./components/MapView";
 import StatsPanel from "./components/StatsPanel";
 
+import RootCause from "./components/RootCause";
+import RootCauseChart from "./components/RootCauseChart";
+
+import PopulationChart from "./components/PopulationChart";
+
+import Vulnerability from "./components/Vulnerability";
+
+import CoolingRecommendation from "./components/CoolingRecommendation";
+
+import AIChatbot from "./components/AIChatbot";
+
 
 function App() {
 
+
   const [mapUrls, setMapUrls] = useState({});
+
   const [selectedLayer, setSelectedLayer] = useState("LST");
+
   const [top5, setTop5] = useState([]);
 
   const [district, setDistrict] = useState("Coimbatore");
 
 
-  return (
 
-    <div className="dashboard">
+  const [analysis, setAnalysis] = useState({
 
+    averageLST:0,
 
-      {/* TOP HEADER */}
+    maxLST:0,
 
-      <header className="top-header">
+    ndvi:0,
 
-        <div className="brand">
+    uhi:0,
 
-          <h1>
-            🌍 EnvIQ
-          </h1>
+    heatScore:0,
 
-          <span>
-            Urban Heat Intelligence & Decision Support Platform
-          </span>
+  });
 
-        </div>
 
 
+  const [rootCause, setRootCause] = useState({});
 
-        <div className="header-buttons">
 
-          <button className="active-btn">
-            Current Analysis
-          </button>
+  const [affectedPopulation, setAffectedPopulation] = useState({});
 
 
-          <button>
-            Future Scenario
-          </button>
+  const [vulnerabilityAssessment, setVulnerabilityAssessment] = useState({});
 
 
-          <button>
-            👤 Planner
-          </button>
+  const [coolingRecommendation, setCoolingRecommendation] = useState({});
 
 
-          <button>
-            ❔ Help
-          </button>
+  const [thermalEquality, setThermalEquality] = useState({});
 
 
-        </div>
 
 
-      </header>
+  const scrollToSection = (id)=>{
 
+    document
+    .getElementById(id)
+    ?.scrollIntoView({
 
+      behavior:"smooth",
 
+      block:"start",
 
-      {/* MAIN DASHBOARD */}
+    });
 
+  };
 
-      <div className="dashboard-body">
 
 
 
-        {/* LEFT */}
+return (
 
-        <section className="left-panel">
+<div className="dashboard">
 
 
-          <Sidebar
 
-            district={district}
+<header className="top-header">
 
-            setDistrict={setDistrict}
 
-            setMapUrls={setMapUrls}
+<div className="brand">
 
-            setTop5={setTop5}
+<h1>
+🌍 EnvIQ
+</h1>
 
-            selectedLayer={selectedLayer}
+<span>
+Urban Heat Intelligence & Decision Support Platform
+</span>
 
-            setSelectedLayer={setSelectedLayer}
 
-          />
+</div>
 
 
-        </section>
 
+<div className="header-buttons">
 
 
+<button onClick={()=>scrollToSection("dashboard")}>
+🏠 Dashboard
+</button>
 
 
-        {/* CENTER MAP */}
+<button onClick={()=>scrollToSection("risk")}>
+🔥 Risk Analysis
+</button>
 
 
-        <section className="map-panel">
+<button onClick={()=>scrollToSection("root")}>
+📊 Root Cause
+</button>
 
 
-          <div className="panel-title">
+<button onClick={()=>scrollToSection("vulnerability")}>
+🏙️ Vulnerability
+</button>
 
-            🗺 {district} District - Heat Map (LST)
 
-          </div>
+<button onClick={()=>scrollToSection("recommendation")}>
+🌿 Recommendations
+</button>
 
 
+<button onClick={()=>scrollToSection("chat")}>
+🤖 AI Assistant
+</button>
 
-          <div className="map-container">
 
+</div>
 
-            <MapView
 
-              mapUrls={mapUrls}
+</header>
 
-              selectedLayer={selectedLayer}
 
-              district={district}
 
-            />
 
 
-          </div>
+<section id="dashboard">
 
 
 
-        </section>
+<div className="dashboard-body">
 
 
 
+<section className="left-panel">
 
 
+<Sidebar
 
-        {/* RIGHT */}
 
+district={district}
 
-        <section className="right-panel">
+setDistrict={setDistrict}
 
+setMapUrls={setMapUrls}
 
-          <div className="panel-title">
+setTop5={setTop5}
 
-            🔥 Top 5 Priority Hotspots
+selectedLayer={selectedLayer}
 
-          </div>
+setSelectedLayer={setSelectedLayer}
 
+setAnalysis={setAnalysis}
 
+setRootCause={setRootCause}
 
-          <StatsPanel
+setAffectedPopulation={setAffectedPopulation}
 
-            top5={top5}
+setVulnerabilityAssessment={
+setVulnerabilityAssessment
+}
 
-          />
+setCoolingRecommendation={
+setCoolingRecommendation
+}
 
+setThermalEquality={
+setThermalEquality
+}
 
-        </section>
 
+/>
 
 
-      </div>
+</section>
 
 
 
 
 
+<section className="map-panel">
 
-      {/* BOTTOM METRICS */}
 
+<div className="panel-title">
 
-      <div className="bottom-cards">
+🗺 {district} District - Heat Map
 
+</div>
 
-        <div>
-          🌡
-          <h3>Average LST</h3>
-          <p>38.6 °C</p>
-        </div>
 
 
-        <div>
-          🔥
-          <h3>Maximum LST</h3>
-          <p>46.2 °C</p>
-        </div>
+<div className="map-container">
 
 
+<MapView
 
-        <div>
-          🌳
-          <h3>NDVI</h3>
-          <p>0.68</p>
-        </div>
+mapUrls={mapUrls}
 
+selectedLayer={selectedLayer}
 
+district={district}
 
-        <div>
-          🏙
-          <h3>UHI Intensity</h3>
-          <p>7.8 °C</p>
-        </div>
+/>
 
 
+</div>
 
-        <div>
-          📍
-          <h3>Hotspots</h3>
-          <p>{top5.length || 25}</p>
-        </div>
 
+</section>
 
 
-      </div>
 
 
 
-    </div>
+<section className="right-panel">
 
-  );
+
+<div className="panel-title">
+
+🔥 Top 5 Priority Hotspots
+
+</div>
+
+
+
+<StatsPanel
+
+top5={top5}
+
+/>
+
+
+</section>
+
+
+
+</div>
+
+
+
+
+
+
+<div className="bottom-cards">
+
+
+
+<div>
+
+🌡
+
+<h3>
+Average LST
+</h3>
+
+<p>
+{analysis.averageLST.toFixed(2)}°C
+</p>
+
+</div>
+
+
+
+
+<div>
+
+🔥
+
+<h3>
+Maximum LST
+</h3>
+
+<p>
+{analysis.maxLST.toFixed(2)}°C
+</p>
+
+</div>
+
+
+
+
+<div>
+
+🌳
+
+<h3>
+NDVI
+</h3>
+
+<p>
+{analysis.ndvi.toFixed(2)}
+</p>
+
+</div>
+
+
+
+
+<div>
+
+🏙
+
+<h3>
+UHI
+</h3>
+
+<p>
+{analysis.uhi.toFixed(2)}°C
+</p>
+
+</div>
+
+
+
+
+<div>
+
+📍
+
+<h3>
+Hotspots
+</h3>
+
+<p>
+{top5.length}
+</p>
+
+</div>
+
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+<section id="risk" className="analysis-section">
+
+
+<h2 className="section-title">
+
+🔥 Urban Heat Risk Analysis
+
+</h2>
+
+
+
+<PopulationChart
+
+affectedPopulation={affectedPopulation}
+
+/>
+
+
+</section>
+
+
+
+
+
+
+
+
+<section id="root" className="analysis-section">
+
+
+<h2 className="section-title">
+
+📊 Root Cause Analysis
+
+</h2>
+
+
+
+<RootCauseChart
+
+rootCause={rootCause}
+
+/>
+
+
+
+<RootCause
+
+rootCause={rootCause}
+
+/>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+<section id="vulnerability" className="analysis-section">
+
+
+<h2 className="section-title">
+
+🏙️ Vulnerability Assessment
+
+</h2>
+
+
+
+<Vulnerability
+
+vulnerabilityAssessment={
+vulnerabilityAssessment
+}
+
+/>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+<section id="recommendation" className="analysis-section">
+
+
+<h2 className="section-title">
+
+🌿 Cooling Recommendations
+
+</h2>
+
+
+
+<CoolingRecommendation
+
+coolingRecommendation={
+coolingRecommendation
+}
+
+/>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+<section id="chat" className="analysis-section">
+
+
+<h2 className="section-title">
+
+🤖 EnvIQ AI Assistant
+
+</h2>
+
+
+
+<AIChatbot
+
+
+district={district}
+
+
+analysis={analysis}
+
+
+rootCause={rootCause}
+
+
+affectedPopulation={
+affectedPopulation
+}
+
+
+
+coolingRecommendation={
+coolingRecommendation
+}
+
+
+
+top5={top5}
+
+
+
+/>
+
+
+
+</section>
+
+
+
+
+</div>
+
+
+);
+
 
 }
 
