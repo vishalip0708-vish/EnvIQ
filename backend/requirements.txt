@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+earthengine-api
+google-auth
+geopy
+scikit-learn
+joblib
+pandas
+numpy
