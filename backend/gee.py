@@ -1,31 +1,31 @@
 import os
 import json
-import base64
 import ee
 from google.oauth2 import service_account
 
 
 def connect():
+    credentials_json = os.getenv("GOOGLE_CREDENTIALS")
 
-    encoded_credentials = os.environ.get("GEE_SERVICE_ACCOUNT_BASE64")
+    if not credentials_json:
+        raise RuntimeError("GOOGLE_CREDENTIALS environment variable is missing")
 
-    if not encoded_credentials:
-        raise RuntimeError(
-            "GEE_SERVICE_ACCOUNT_BASE64 environment variable is not set"
+    try:
+        # If Render variable contains normal JSON
+        credentials_info = json.loads(credentials_json)
+
+        credentials = service_account.Credentials.from_service_account_info(
+            credentials_info,
+            scopes=["https://www.googleapis.com/auth/earthengine"]
         )
 
-    credentials_info = json.loads(
-        base64.b64decode(encoded_credentials).decode("utf-8")
-    )
+        ee.Initialize(
+            credentials=credentials,
+            project="hackathon-500108"
+        )
 
-    credentials = service_account.Credentials.from_service_account_info(
-        credentials_info,
-        scopes=["https://www.googleapis.com/auth/earthengine"]
-    )
+        print("✅ Google Earth Engine Connected")
 
-    ee.Initialize(
-        credentials=credentials,
-        project="hackathon-500108"
-    )
-
-    print("✅ Google Earth Engine Connected")
+    except Exception as e:
+        print(f"❌ Google Earth Engine connection failed: {e}")
+        raise
